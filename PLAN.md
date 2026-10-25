@@ -244,27 +244,27 @@ Nach Phase 3 ist die App im Alltag nutzbar. Das Backup kommt bewusst früh, weil
 - [x] 1.0.1: Zwei-Finger-Zoom und Zoom per Doppeltippen gesperrt
 - [x] Versionsnummerierung nach SemVer: `CHANGELOG.md`, Tag `vX.Y.Z` pro Push mit `npm version`, Deployment prüft den Tag
 
-### Erweiterung – Löschen, Preise, Katalog
+### Erweiterung – Löschen, Preise, Katalog ✓ (1.1.0, abgenommen 25.10.2026)
 
 Wünsche vom 25.10.2026, nacheinander umgesetzt.
 
 - [x] Zutat löschen (in „Zutat bearbeiten“, auch archivierte)
   - [x] Nur ohne Abhängigkeit: Enthält ein gespeichertes Müsli oder der Mix in Arbeit die Zutat, kommt statt der Rückfrage ein Hinweis mit diesen Müslis (A–Z, antippen öffnet sie); erst dort entfernen, dann löschen. Prüfen und Löschen in einer Transaktion, Foto wird mitgelöscht (`deleteIngredient`, `ingredientUsage` in `src/db/repo.ts`, mit Tests)
   - Backup „Zusammenführen“ kennt kein Löschen: Eine gelöschte Zutat aus einem älteren Backup kommt dabei zurück
-  - [ ] Auf dem iPhone testen: Hinweis mit Müslis und Mix in Arbeit, Löschen mit und ohne Foto
+  - [x] Auf dem iPhone testen: Hinweis mit Müslis und Mix in Arbeit, Löschen mit und ohne Foto
 - [x] Preis an Zutaten, nur für den Nutzer, nie auf dem Etikett
   - [x] Pflichtfeld in „Basisdaten“ (Anlegen) und „Zutat bearbeiten“: Umschalter „Packung | pro 100 g“, gespeichert wie eingegeben (`price` an Zutat und Snapshot); alte Zutaten ohne Preis müssen ihn beim nächsten Speichern bekommen
   - [x] Rechnung und Anzeige als reine Funktionen mit Tests (`src/domain/price.ts`): exakt in €/g, Anzeige auf Cent („0,89 €“, „2,98 €/kg“)
   - [x] Karte „Preis“ im Mixen-Screen und im Müsli-Detail: Gesamtpreis und Preis pro kg aus dem Snapshot (Preis von damals). Fehlt einer Zeile der Preis (Müsli von vor den Preisen): „Preis unvollständig“ mit den Zutaten; beim Bearbeiten und erneuten Speichern bekommen solche Zeilen den aktuellen Preis, die Nährwerte bleiben
   - [x] Backup `formatVersion` 2 mit Migration von 1 (Preise optional)
-  - [ ] Auf dem iPhone testen: Preis eingeben (beide Arten, Komma), Pflicht bei alter Zutat, Preis im Mixen und Detail, altes Müsli neu speichern, Backup
+  - [x] Auf dem iPhone testen: Preis eingeben (beide Arten, Komma), Pflicht bei alter Zutat, Preis im Mixen und Detail, altes Müsli neu speichern, Backup
 - [x] Foto am Müsli
   - [x] Im Müsli-Detail „Foto – für den Katalog“ (Kamera/Galerie, sofort gespeichert), Vorschaubild in „Meine Müslis“; Bearbeiten behält das Foto, Duplizieren übernimmt keins, Löschen löscht es mit (`setMixPhoto`, `deleteMix` in `src/db/repo.ts`, mit Tests)
   - [x] Backup `formatVersion` 3 mit Migration von 2; der Import übernimmt und räumt jetzt auch Fotos der Müslis auf (vorher nur die der Zutaten)
-  - [ ] Auf dem iPhone testen: Foto aufnehmen, ändern, entfernen, Backup mit Müsli-Foto
+  - [x] Auf dem iPhone testen: Foto aufnehmen, ändern, entfernen, Backup mit Müsli-Foto
 - [x] Produktkatalog als PDF
   - [x] Unter „Meine Müslis“ Button „Katalog als PDF“ → Screen „Katalog erstellen“ (`/muesli/katalog`): Titel (Vorgabe „Müsli-Katalog“), Müslis A–Z mit Häkchen (anfangs alle, „Alle“/„Keine“), „PDF erstellen (n Müslis)“ → Teilen-Menü bzw. Download; auf dem iPhone ggf. zweiter Tipp „PDF teilen“ wie beim Etikett
   - [x] Titelseite mit Titel, Datum und Übersicht mit Seitenzahlen; danach ein Müsli pro A4-Seite: Foto (füllt den freien Platz, ohne Foto rückt der Text hoch), Name, Zutaten mit Anteilen, „Enthält:“, Spuren, volle Nährwerttabelle pro 100 g; ohne Preis, „für wen“ und Notiz. Inhalt als reine Funktion mit Tests (`src/domain/catalog.ts`, nutzt `buildLabel`)
   - [x] Seiten als HTML in A4 gezeichnet (`CatalogPages.tsx`), je Seite JPEG in ca. 190 dpi ins PDF (`catalogExport.ts`, ca. 0,1–0,3 MB pro Seite); Seiten mit Foto werden zweimal gezeichnet, weil Safari Bilder beim ersten Durchlauf auslässt
-  - [ ] Auf dem iPhone testen: Auswahl, Titel, PDF teilen und drucken, Fotos und Fettschrift („Zutaten:“, „Enthält:“) im PDF, abgerundete Ecken von Foto und Nährwert-Kasten (Playwright-WebKit zeichnet beides nicht zuverlässig)
+  - [x] Auf dem iPhone testen: Auswahl, Titel, PDF teilen und drucken, Fotos und Fettschrift („Zutaten:“, „Enthält:“) im PDF, abgerundete Ecken von Foto und Nährwert-Kasten (Playwright-WebKit zeichnet beides nicht zuverlässig)
 - Datenmodell: Preise mit `formatVersion` 2, das Müsli-Foto bekommt `formatVersion` 3 (je mit Migration), damit beides einzeln veröffentlicht werden kann
