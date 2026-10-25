@@ -268,3 +268,12 @@ Wünsche vom 25.10.2026, nacheinander umgesetzt.
   - [x] Seiten als HTML in A4 gezeichnet (`CatalogPages.tsx`), je Seite JPEG in ca. 190 dpi ins PDF (`catalogExport.ts`, ca. 0,1–0,3 MB pro Seite); Seiten mit Foto werden zweimal gezeichnet, weil Safari Bilder beim ersten Durchlauf auslässt
   - [x] Auf dem iPhone testen: Auswahl, Titel, PDF teilen und drucken, Fotos und Fettschrift („Zutaten:“, „Enthält:“) im PDF, abgerundete Ecken von Foto und Nährwert-Kasten (Playwright-WebKit zeichnet beides nicht zuverlässig)
 - Datenmodell: Preise mit `formatVersion` 2, das Müsli-Foto bekommt `formatVersion` 3 (je mit Migration), damit beides einzeln veröffentlicht werden kann
+
+## Offene Punkte (Stand 25.10.2026, nach 1.1.0)
+
+Nichts davon ist beauftragt; vor dem Umsetzen jeweils kurz klären.
+
+- [ ] **Barcode-Scan mit Open Food Facts** (optional): Nährwerte und Allergene beim Anlegen einer Zutat vorschlagen. Wäre der erste externe Request zur Laufzeit – vorher klären, ob das zu „keine externen Requests“ passt (z. B. nur auf Knopfdruck, nur mit Netz, ohne die App davon abhängig zu machen).
+- [ ] **Startposition auf dem A4-Etikettenbogen** (optional): angebrochene Bögen weiter bedrucken.
+- [ ] **Gelöschte Zutaten beim Backup „Zusammenführen“:** Eine gelöschte Zutat kommt aus einem älteren Backup wieder zurück (bei „Alles ersetzen“ nicht). Lösung wäre ein Löschvermerk (Tombstone) in der Datenbank und im Backup – mit neuer `formatVersion` und Migration.
+- [ ] **GitHub Actions auf `ubuntu-latest`:** GitHub stellt seit 19.10.2026 schrittweise auf Ubuntu 26 um (Hinweis im Lauf für 1.1.0, der Lauf selbst war erfolgreich). Scheitert ein Deployment deswegen, die Ubuntu-Version in `.github/workflows/` fest eintragen.
