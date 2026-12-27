@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { NBSP, formatDate, formatNumber, formatWithUnit } from './format'
+import { NBSP, formatDate, formatNumber, formatWithUnit, parseDateInput, toDateInput } from './format'
 
 describe('formatNumber', () => {
   it('nutzt das Dezimalkomma', () => {
@@ -32,5 +32,22 @@ describe('formatDate', () => {
   it('zeigt Tag und Monat zweistellig', () => {
     expect(formatDate(new Date(2026, 9, 7, 23, 30))).toBe('07.10.2026')
     expect(formatDate(new Date(2026, 0, 1))).toBe('01.01.2026')
+  })
+})
+
+describe('toDateInput / parseDateInput', () => {
+  it('nimmt den Tag in Ortszeit, auch kurz nach Mitternacht', () => {
+    expect(toDateInput(new Date(2026, 0, 5, 0, 10))).toBe('2026-01-05')
+    expect(toDateInput(new Date(2026, 11, 27, 23, 50))).toBe('2026-12-27')
+  })
+
+  it('liest den Wert als Ortszeit zurück', () => {
+    expect(parseDateInput('2026-12-27')).toEqual(new Date(2026, 11, 27))
+  })
+
+  it('liefert null für leere und ungültige Werte', () => {
+    expect(parseDateInput('')).toBeNull()
+    expect(parseDateInput('27.12.2026')).toBeNull()
+    expect(parseDateInput('2026-02-31')).toBeNull()
   })
 })

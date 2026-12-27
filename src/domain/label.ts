@@ -1,4 +1,4 @@
-// Inhalt des Etiketts (70 × 42,3 mm) als fertige Texte: Name, Gesamtmenge, Zutatenliste mit Anteilen,
+// Inhalt des Etiketts (70 × 42,3 mm) als fertige Texte: Name, Füllmenge, Zutatenliste mit Anteilen,
 // eine zentrale Zeile „Enthält: …“, Spuren-Satz, Herstellungsdatum und Nährwerttabelle pro 100 g.
 // Allergene stehen bewusst nicht hinter jeder Zutat, sondern einmal gesammelt (sonst doppelt, z. B.
 // „Zutat 1 (Krebstiere), Zutat 2 (Eier, Krebstiere)“) – für selbst gemischtes Müsli übersichtlicher. Gerechnet wird mit den Snapshots,
@@ -25,7 +25,7 @@ export interface LabelNutrientRow {
 
 export interface LabelData {
   name: string
-  /** Gesamtmenge, z. B. „400 g“. */
+  /** Füllmenge, z. B. „400 g“. */
   total: string
   /** Absteigend nach Gewicht, wie auf Zutatenlisten vorgeschrieben. */
   ingredients: LabelIngredient[]
@@ -33,7 +33,7 @@ export interface LabelData {
   contains: string[]
   /** „Kann Spuren von Erdnüssen und Sesam enthalten.“ oder null ohne Spuren. */
   traces: string | null
-  /** „Hergestellt am 07.10.2026.“ (Tag des ersten Speicherns). */
+  /** „Hergestellt am 07.10.2026.“ */
   madeOn: string
   /** Energie (kJ / kcal) und die 7 weiteren Pflichtwerte. */
   nutrition: LabelNutrientRow[]
@@ -50,8 +50,18 @@ export function joinGerman(parts: readonly string[]): string {
   return `${parts.slice(0, -1).join(', ')} und ${parts[parts.length - 1]}`
 }
 
+/** Was zum einzelnen Glas gehört und nicht zum Rezept; wird beim Drucken eingestellt und nicht gespeichert. */
+export interface LabelOptions {
+  madeOn: Date
+  /** Füllmenge in Gramm. Ohne Angabe die Gesamtmenge des Müslis. */
+  fillGrams?: number
+}
+
 /** Etikett-Inhalt eines gespeicherten Müslis. null, wenn das Müsli keine Menge hat (nichts zu etikettieren). */
-export function buildLabel(mix: Pick<Mix, 'name' | 'items' | 'createdAt'>): LabelData | null {
+export function buildLabel(
+  mix: Pick<Mix, 'name' | 'items'>,
+  { madeOn, fillGrams }: LabelOptions,
+): LabelData | null {
   const items = mix.items.filter((i) => i.grams > 0)
   const nutrition = nutritionPer100g(items)
   if (!nutrition) return null
@@ -67,11 +77,11 @@ export function buildLabel(mix: Pick<Mix, 'name' | 'items' | 'createdAt'>): Labe
 
   return {
     name: mix.name,
-    total: formatGrams(total),
+    total: formatGrams(fillGrams ?? total),
     ingredients,
     contains: contains.map(allergenLabel),
     traces: traces.length > 0 ? `Kann Spuren von ${joinGerman(traces.map(allergenDative))} enthalten.` : null,
-    madeOn: `Hergestellt am ${formatDate(mix.createdAt)}.`,
+    madeOn: `Hergestellt am ${formatDate(madeOn)}.`,
     nutrition: nutritionRows(nutrition, SHORT_LABELS),
   }
 }

@@ -23,20 +23,19 @@ const oats = snap('Haferflocken', { kcal: 372, kj: 1574, fat: 7, saturatedFat: 1
 const almonds = snap('Mandeln', { kcal: 600, kj: 2510, fat: 52, saturatedFat: 4, carbs: 6, sugar: 4, fiber: 12, protein: 22, salt: 0.02 }, ['nuts'], ['peanuts'])
 const raisins = snap('Rosinen', { kcal: 300, kj: 1270, fat: 0.5, saturatedFat: 0.1, carbs: 69, sugar: 65, fiber: 4, protein: 2.5, salt: 0.05 }, [], ['nuts'])
 
-const createdAt = new Date(2026, 9, 7, 12, 0)
+const madeOn = new Date(2026, 9, 7, 12, 0)
 
 /** Beispiel aus PLAN.md („Berechnung“), absichtlich nicht nach Gewicht sortiert. */
 const planMix = {
   name: 'Frühstück Basic',
-  createdAt,
   items: [item('r', 40, raisins), item('o', 300, oats), item('m', 60, almonds)],
 }
 
 /** Geschützte Leerzeichen als normale, damit die Erwartungen lesbar bleiben. */
 const plain = (s: string) => s.replaceAll(NBSP, ' ')
 
-function label(mix = planMix): LabelData {
-  const data = buildLabel(mix)
+function label(mix = planMix, fillGrams?: number): LabelData {
+  const data = buildLabel(mix, { madeOn, fillGrams })
   if (!data) throw new Error('Etikett erwartet')
   return data
 }
@@ -55,6 +54,12 @@ describe('buildLabel', () => {
     const l = label()
     expect(l.name).toBe('Frühstück Basic')
     expect(plain(l.total)).toBe('400 g')
+  })
+
+  it('zeigt eine eigene Füllmenge, alles andere bleibt gleich', () => {
+    const l = label(planMix, 250)
+    expect(plain(l.total)).toBe('250 g')
+    expect({ ...l, total: '' }).toEqual({ ...label(), total: '' })
   })
 
   it('sortiert die Zutaten absteigend nach Gewicht, mit Anteilen', () => {
@@ -97,7 +102,7 @@ describe('buildLabel', () => {
     expect(label({ ...planMix, items: [item('o', 100, oats)] }).traces).toBeNull()
   })
 
-  it('nennt das Herstellungsdatum (Tag des ersten Speicherns)', () => {
+  it('nennt das übergebene Herstellungsdatum', () => {
     expect(label().madeOn).toBe('Hergestellt am 07.10.2026.')
   })
 
@@ -122,8 +127,8 @@ describe('buildLabel', () => {
   })
 
   it('liefert null für ein Müsli ohne Menge', () => {
-    expect(buildLabel({ ...planMix, items: [] })).toBeNull()
-    expect(buildLabel({ ...planMix, items: [item('o', 0, oats)] })).toBeNull()
+    expect(buildLabel({ ...planMix, items: [] }, { madeOn })).toBeNull()
+    expect(buildLabel({ ...planMix, items: [item('o', 0, oats)] }, { madeOn })).toBeNull()
   })
 })
 

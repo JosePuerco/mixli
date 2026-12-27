@@ -165,4 +165,9 @@ describe('formatGrams', () => {
     expect(formatGrams(12.5)).toBe(t('12,5 g'))
     expect(formatGrams(0.1 + 0.2)).toBe(t('0,3 g'))
   })
+
+  it('zeigt winzige Mengen als „<0,1 g“, nicht als „0 g“', () => {
+    expect(formatGrams(0.04)).toBe(t('<0,1 g'))
+    expect(formatGrams(0)).toBe(t('0 g'))
+  })
 })

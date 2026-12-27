@@ -73,8 +73,9 @@ export function formatShare(share: number): string {
   return formatWithUnit(pct, '%')
 }
 
-/** Grammzahl wie eingegeben: ganze Gramm ohne Komma („50 g“), sonst eine Nachkommastelle („12,5 g“). */
+/** Grammzahl wie eingegeben: ganze Gramm ohne Komma („50 g“), sonst eine Nachkommastelle („12,5 g“). Winzige Mengen aus dem Umrechnen: „<0,1 g“. */
 export function formatGrams(grams: number): string {
   const g = roundHalfUp(grams, 1)
+  if (g === 0 && clean(grams) > 0) return `<${formatWithUnit(0.1, 'g', 1)}`
   return formatWithUnit(g, 'g', Number.isInteger(g) ? 0 : 1)
 }

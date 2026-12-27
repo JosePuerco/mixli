@@ -53,6 +53,16 @@ export function totalGrams(items: readonly MixLine[]): number {
   return active(items).reduce((sum, i) => sum + i.grams, 0)
 }
 
+/**
+ * Rechnet alle Mengen auf eine neue Gesamtmenge um; die Anteile bleiben gleich. Exakt, gerundet wird erst
+ * bei der Anzeige. Ohne sinnvolle Zielmenge oder bei leerem Mix bleibt alles, wie es ist.
+ */
+export function scaleItems<T extends MixLine>(items: readonly T[], targetGrams: number): T[] {
+  const total = totalGrams(items)
+  if (total <= 0 || !Number.isFinite(targetGrams) || targetGrams <= 0) return [...items]
+  return items.map((i) => ({ ...i, grams: (i.grams * targetGrams) / total }))
+}
+
 /** Anteil jeder Zeile am Gesamtgewicht (0–1), in derselben Reihenfolge. Leerer Mix: alle 0. */
 export function shares(items: readonly MixLine[]): number[] {
   const total = totalGrams(items)

@@ -23,6 +23,9 @@ interface BottomSheetProps {
 const DISMISS_OFFSET = 120
 const DISMISS_VELOCITY = 600
 
+/** Offene Sheets, das oberste zuletzt (z. B. Ziffernblock über dem Etikett-Sheet). */
+const openSheets: string[] = []
+
 export function BottomSheet({
   open,
   onClose,
@@ -50,16 +53,22 @@ export function BottomSheet({
     const previousFocus = document.activeElement as HTMLElement | null
     const root = document.getElementById('root')
     root?.setAttribute('inert', '')
+    openSheets.push(titleId)
     panelRef.current?.focus()
 
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCloseRef.current()
+    const onKey = (e: KeyboardEvent) => {
+      // Nur das oberste Sheet schließt.
+      if (e.key === 'Escape' && openSheets.at(-1) === titleId) onCloseRef.current()
+    }
     document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('keydown', onKey)
-      root?.removeAttribute('inert')
+      openSheets.splice(openSheets.indexOf(titleId), 1)
+      // Liegt noch ein Sheet darunter, bleibt die App gesperrt.
+      if (openSheets.length === 0) root?.removeAttribute('inert')
       previousFocus?.focus?.()
     }
-  }, [open])
+  }, [open, titleId])
 
   function onDragEnd(_: unknown, info: PanInfo) {
     if (info.offset.y > DISMISS_OFFSET || info.velocity.y > DISMISS_VELOCITY) onClose()

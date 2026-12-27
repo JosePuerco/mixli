@@ -140,10 +140,10 @@ Oben: Schließen bzw. Zurück, „Schritt n von 4 · Name“, 4-teiliger Fortsch
 
 - Zurück, „Bearbeiten“.
 - Für wen · Datum, Name groß.
-- Karte Zusammensetzung (Balken, Zeilen mit Farbpunkt, Name, %, Gramm).
+- Karte Zusammensetzung (Balken, Zeilen mit Farbpunkt, Name, %, Gramm). Gesamtmenge als graue Pille: Antippen öffnet den Ziffernblock (250, 500, 1000 g) und rechnet die Mengen um; darunter dann „Zurück zum Rezept (400 g)“.
 - Karte Nährwerte pro 100 g (volle Tabelle, gerundet).
 - Allergen-Chips.
-- Unten: „Duplizieren“ und „Etikett“ (primär). „Etikett“ öffnet Sheet mit Vorschau und „Drucken“, „PDF“, „Als Bild“.
+- Unten: „Duplizieren“ und „Etikett“ (primär). „Etikett“ öffnet Sheet mit „Hergestellt am“ (Datumsauswahl) und „Füllmenge“ (Ziffernblock), Vorschau und „Drucken“, „PDF“, „Als Bild“.
 
 ### 7. Mehr
 

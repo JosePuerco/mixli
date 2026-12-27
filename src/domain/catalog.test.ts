@@ -51,7 +51,7 @@ describe('buildCatalog', () => {
 
   it('übernimmt Zutaten, Allergene und Spuren wie auf dem Etikett', () => {
     const [entry] = buildCatalog('K', [basic], now).entries
-    const label = buildLabel(basic)!
+    const label = buildLabel(basic, { madeOn: new Date(2026, 9, 25) })!
     expect(entry.ingredients).toEqual(label.ingredients)
     expect(entry.ingredients.map((i) => i.name)).toEqual(['Haferflocken', 'Mandeln'])
     expect(entry.contains).toEqual(['Gluten', 'Schalenfrüchte'])

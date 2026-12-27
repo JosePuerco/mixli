@@ -43,7 +43,7 @@ export function validateCatalogTitle(title: string): string | undefined {
 export function buildCatalog(title: string, mixes: readonly Mix[], now: Date): CatalogData {
   const entries: CatalogEntry[] = []
   for (const mix of mixes) {
-    const label = buildLabel(mix)
+    const label = buildLabel(mix, { madeOn: now })
     const nutrition = nutritionPer100g(mix.items)
     if (!label || !nutrition) continue
     entries.push({

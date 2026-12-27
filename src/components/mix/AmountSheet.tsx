@@ -1,4 +1,4 @@
-// Mengen-Sheet: Name der Zutat, große Zahl mit „g“, Schnellwerte 10/25/50 g, Ziffernblock 3 × 4, „Übernehmen“.
+// Mengen-Sheet: Name der Zutat, große Zahl mit „g“, Schnellwerte (Vorgabe 10/25/50 g), Ziffernblock 3 × 4, „Übernehmen“.
 // Tippen auf den Hintergrund bricht ab. Mit Tastatur (Laptop): Ziffern, Komma/Punkt, Rücktaste, Enter.
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
@@ -7,18 +7,24 @@ import { amountDisplay, amountInput, amountToGrams, pressKey, type AmountKey } f
 import { BottomSheet } from '../ui/BottomSheet'
 import { Button } from '../ui/Button'
 
-const QUICK = [10, 25, 50] as const
+const DEFAULT_QUICK = [10, 25, 50] as const
+/** Schnellwerte für ganze Mischungen und Gläser. */
+export const TOTAL_QUICK = [250, 500, 1000] as const
 const KEYS: AmountKey[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', 'del']
 
 interface AmountSheetProps {
   open: boolean
   name: string
   grams: number
+  /** Drei Schnellwerte in Gramm. */
+  quick?: readonly number[]
+  /** 0 g ist keine gültige Eingabe („Übernehmen“ gesperrt). Bei Zutaten im Mix entfernt 0 g die Zutat. */
+  required?: boolean
   onApply: (grams: number) => void
   onClose: () => void
 }
 
-export function AmountSheet({ open, name, grams, onApply, onClose }: AmountSheetProps) {
+export function AmountSheet({ open, name, grams, quick = DEFAULT_QUICK, required = false, onApply, onClose }: AmountSheetProps) {
   const [input, setInput] = useState(() => amountInput(grams))
   // Beim Öffnen mit der aktuellen Menge neu beginnen (Zustand während des Zeichnens anpassen statt per Effekt).
   const [wasOpen, setWasOpen] = useState(open)
@@ -27,7 +33,11 @@ export function AmountSheet({ open, name, grams, onApply, onClose }: AmountSheet
     if (open) setInput(amountInput(grams))
   }
 
-  const apply = () => onApply(amountToGrams(input))
+  const value = amountToGrams(input)
+  const invalid = required && value <= 0
+  const apply = () => {
+    if (!invalid) onApply(value)
+  }
   const applyRef = useRef(apply)
   useEffect(() => {
     applyRef.current = apply
@@ -66,7 +76,7 @@ export function AmountSheet({ open, name, grams, onApply, onClose }: AmountSheet
       </div>
 
       <div className="grid grid-cols-3 gap-gap-sm">
-        {QUICK.map((q) => (
+        {quick.map((q) => (
           <motion.button
             key={q}
             type="button"
@@ -94,7 +104,7 @@ export function AmountSheet({ open, name, grams, onApply, onClose }: AmountSheet
         ))}
       </div>
 
-      <Button fullWidth onClick={apply}>
+      <Button fullWidth disabled={invalid} onClick={apply}>
         Übernehmen
       </Button>
     </BottomSheet>

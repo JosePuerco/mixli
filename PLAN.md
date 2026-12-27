@@ -49,14 +49,16 @@ Mixli ist eine Offline-PWA für iOS und Android, mit der ich Müslis aus selbst 
 - Liste, sortierbar nach „Neueste“ und „A–Z“, Duplizieren als Vorlage
 - Eigener Filter (wie beim Mixen, aber getrennt): unpassende Müslis werden ausgeblendet, mit Hinweis „n Müslis … ausgeblendet“
 - Detailansicht mit Zusammensetzung, voller Nährwerttabelle, Allergenen und Etikett
-- Datum ist der Tag des ersten Speicherns (`createdAt`), nicht änderbar; es wird später das Herstellungsdatum auf dem Etikett
+- Datum ist der Tag des ersten Speicherns (`createdAt`), nicht änderbar. Das Herstellungsdatum auf dem Etikett ist davon unabhängig (seit 1.2.0)
+- **Menge umrechnen:** Antippen der Gesamtmenge im Detail rechnet alle Zutaten und den Preis auf eine neue Gesamtmenge um. Nur Ansicht: Das gespeicherte Rezept bleibt unverändert
 - **Bearbeiten:** Zutaten behalten ihre Snapshots von damals; nur neu hinzugefügte bekommen aktuelle Werte. Datum bleibt.
 - **Duplizieren:** Zutaten und Mengen landen als neuer, ungespeicherter Mix in „Mixen“, mit den aktuellen Werten der Zutaten
 - Der Mix in Arbeit wird laufend auf dem Gerät gespeichert (übersteht Tab-Wechsel und App-Neustart), aber nicht ins Backup übernommen
 
 ### Etikett
 
-- 70 × 42,3 mm: Name, Gesamtmenge, Zutatenliste mit Anteilen, darunter einmal gesammelt „**Enthält:** …“ (nur das Wort fett) und „Kann Spuren von … enthalten.“, Herstellungsdatum, Nährwerttabelle pro 100 g, Hinweis „Nährwerte aus Herstellerangaben berechnet“
+- 70 × 42,3 mm: Name, Füllmenge, Zutatenliste mit Anteilen, darunter einmal gesammelt „**Enthält:** …“ (nur das Wort fett) und „Kann Spuren von … enthalten.“, Herstellungsdatum, Nährwerttabelle pro 100 g, Hinweis „Nährwerte aus Herstellerangaben berechnet“
+- Herstellungsdatum (Vorgabe heute) und Füllmenge (Vorgabe: Gesamtmenge aus dem Detail) sind im Etikett-Sheet einstellbar, gelten nur für dieses Etikett und werden nicht gespeichert
 - „Drucken“ über die Systemdruckfunktion (dort auch als PDF sichern; als installierte App auf dem iPhone als PDF über das Teilen-Menü), „Als Bild“ über das Teilen-Menü. Kein eigener PDF-Button (auf dem iPhone war er gleich wie „Drucken“)
 - Später optional: Startposition auf dem A4-Bogen wählen (angebrochene Bögen)
 
@@ -268,6 +270,14 @@ Wünsche vom 25.10.2026, nacheinander umgesetzt.
   - [x] Seiten als HTML in A4 gezeichnet (`CatalogPages.tsx`), je Seite JPEG in ca. 190 dpi ins PDF (`catalogExport.ts`, ca. 0,1–0,3 MB pro Seite); Seiten mit Foto werden zweimal gezeichnet, weil Safari Bilder beim ersten Durchlauf auslässt
   - [x] Auf dem iPhone testen: Auswahl, Titel, PDF teilen und drucken, Fotos und Fettschrift („Zutaten:“, „Enthält:“) im PDF, abgerundete Ecken von Foto und Nährwert-Kasten (Playwright-WebKit zeichnet beides nicht zuverlässig)
 - Datenmodell: Preise mit `formatVersion` 2, das Müsli-Foto bekommt `formatVersion` 3 (je mit Migration), damit beides einzeln veröffentlicht werden kann
+
+### Erweiterung – Menge umrechnen, Etikett je Glas (1.2.0)
+
+Rückmeldung vom 27.12.2026: Datum und Menge auf dem Etikett passten nicht zum abgefüllten Glas.
+
+- [x] Gesamtmenge im Müsli-Detail antippen und umrechnen (`scaleItems` in `src/domain/mix.ts`, mit Tests), „Zurück zum Rezept“
+- [x] „Hergestellt am“ und „Füllmenge“ im Etikett-Sheet; Datenmodell und Backup unverändert
+- [ ] Auf dem iPhone testen: Umrechnen, Datumsauswahl, Füllmenge, Drucken und „Als Bild“ mit geänderten Werten
 
 ## Offene Punkte (Stand 25.10.2026, nach 1.1.0)
 

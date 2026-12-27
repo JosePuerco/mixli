@@ -6,6 +6,7 @@ import {
   mixAllergens,
   normalizeGrams,
   nutritionPer100g,
+  scaleItems,
   shares,
   snapshotOf,
   stepGrams,
@@ -47,6 +48,35 @@ describe('totalGrams', () => {
 
   it('ignoriert Zeilen mit 0 g', () => {
     expect(totalGrams([line(100, oats), line(0, almonds)])).toBe(100)
+  })
+})
+
+describe('scaleItems', () => {
+  it('rechnet auf eine größere Gesamtmenge hoch', () => {
+    expect(scaleItems(planExample, 1000).map((i) => i.grams)).toEqual([750, 150, 100])
+  })
+
+  it('rechnet auf eine kleinere Gesamtmenge herunter', () => {
+    expect(scaleItems(planExample, 250).map((i) => i.grams)).toEqual([187.5, 37.5, 25])
+  })
+
+  it('lässt Anteile und Nährwerte pro 100 g gleich, auch bei krummen Werten', () => {
+    const scaled = scaleItems(planExample, 333.3)
+    expect(totalGrams(scaled)).toBeCloseTo(333.3, 9)
+    shares(scaled).forEach((s, i) => expect(s).toBeCloseTo(shares(planExample)[i], 12))
+    expect(nutritionPer100g(scaled)!.protein).toBeCloseTo(13.675, 12)
+  })
+
+  it('verändert das Original nicht', () => {
+    scaleItems(planExample, 1000)
+    expect(totalGrams(planExample)).toBe(400)
+  })
+
+  it('lässt die Mengen bei leerem Mix oder unsinniger Zielmenge, wie sie sind', () => {
+    expect(scaleItems([], 500)).toEqual([])
+    expect(scaleItems([line(0, oats)], 500)).toEqual([line(0, oats)])
+    expect(scaleItems(planExample, 0)).toEqual(planExample)
+    expect(scaleItems(planExample, NaN)).toEqual(planExample)
   })
 })
 

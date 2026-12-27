@@ -9,6 +9,17 @@ Versionsnummern nach [Semantic Versioning](https://semver.org/lang/de/) (`MAJOR.
 
 Jede Version hat in Git einen Tag `vX.Y.Z`; der Ablauf steht in `CLAUDE.md` unter „Versionen“.
 
+## [1.2.0] – 2026-12-27
+
+### Neu
+
+- Menge umrechnen: Im Müsli-Detail die Gesamtmenge antippen und eine neue eingeben – alle Zutaten und der Preis werden umgerechnet. Das gespeicherte Rezept bleibt unverändert.
+- Etikett: Herstellungsdatum und Füllmenge lassen sich vor dem Drucken einstellen.
+
+### Geändert
+
+- Auf dem Etikett steht als Herstellungsdatum jetzt standardmäßig heute statt des Tages, an dem das Müsli gespeichert wurde.
+
 ## [1.1.0] – 2026-10-25
 
 ### Neu
@@ -46,6 +57,7 @@ Erste produktive Version.
 - Backup aller Daten inkl. Fotos als Datei, Import mit „Zusammenführen“ oder „Alles ersetzen“
 - Offline-PWA mit App-Icon und Startbildern
 
+[1.2.0]: https://github.com/JosePuerco/mixli/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/JosePuerco/mixli/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/JosePuerco/mixli/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/JosePuerco/mixli/releases/tag/v1.0.0
